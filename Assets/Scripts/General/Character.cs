@@ -1,0 +1,61 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Character : MonoBehaviour
+{
+    [Header("基本属性")]
+    public float maxHealth;
+    public float currentHealth;
+    [Header("无敌状态")]
+    public float invulnerableDuration;
+    public float invulnerableCounter;
+    public bool isInvulnerable;
+
+    private void Start()
+    {
+        currentHealth = maxHealth;
+    }
+
+    private void Update()
+    {
+        OnInvulnerable();
+    }
+
+    public void TakeDamage(Attack attacker)
+    {
+        if (isInvulnerable)
+        {
+            return;
+        }
+
+        if(!isInvulnerable)
+        {
+            if(currentHealth-attacker.attackDamage>0)
+            {
+                currentHealth -= attacker.attackDamage;
+                isInvulnerable = true;
+                invulnerableCounter = invulnerableDuration;
+            }
+            else
+            {
+                currentHealth = 0;
+                isInvulnerable = true;
+                invulnerableCounter = invulnerableDuration;
+            }
+        }
+    }
+
+    private void OnInvulnerable()
+    {
+        if (isInvulnerable)
+        {
+            invulnerableCounter -= Time.deltaTime;
+        }
+        if (invulnerableCounter <= 0)
+        {
+            invulnerableCounter = 0;
+            isInvulnerable = false;
+        }
+    }
+}

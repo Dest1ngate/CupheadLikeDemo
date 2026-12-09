@@ -1,0 +1,134 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : MonoBehaviour
+{
+    private PlayerInputControl playerInputControl;
+    private Rigidbody2D rb;
+    private PhysicsCheck physicsCheck;
+    public Vector2 inputDirection;
+    [Header("基本参数")]
+    public float speed;
+    public float jumpForce;
+    public float dashVelocity;
+
+    public bool isDash;
+    public bool isDashCD;
+    public float dashDuration;
+    public float dashCounter;
+    public float dashCD;
+    public float dashCDCounter;
+    private int airDashCounter=0;
+    private float gravityScaleTemp;
+
+    private void Awake()
+    {
+        playerInputControl = new PlayerInputControl();
+        rb = GetComponent<Rigidbody2D>();                   //挂在玩家上的组件相当于一个实例，不需要new
+        physicsCheck = GetComponent<PhysicsCheck>();
+        playerInputControl.GamePlay.Jump.started += Jump;   //started相当于一个事件，这里注册Jump函数
+        playerInputControl.GamePlay.Dash.started += Dash;
+        gravityScaleTemp = rb.gravityScale;
+    }
+
+    
+
+    private void OnEnable()
+    {
+        playerInputControl.Enable();
+    }
+
+    private void OnDisable()
+    {
+        playerInputControl.Disable();
+    }
+
+    private void Update()
+    {
+        inputDirection = playerInputControl.GamePlay.Move.ReadValue<Vector2>();
+    }
+
+    private void FixedUpdate()
+    {
+        Move();
+        DashDetection();
+    }
+
+    public void Move()
+    {
+        
+        int faceDir = 0;
+        if (inputDirection.x > 0)
+            faceDir = 1;
+        else if (inputDirection.x < 0)
+            faceDir = -1;
+        if(!isDash)
+        {
+            rb.velocity = new Vector2(faceDir * speed * Time.deltaTime, rb.velocity.y);//速度，Vector2是结构体，可以用new这种写法
+        }
+
+        if (faceDir != 0&&!isDash)
+            transform.localScale = new Vector3(faceDir, 1, 1);//转向
+    }
+
+    private void Jump(InputAction.CallbackContext context)
+    {
+        if(physicsCheck.isGround&&!isDash)
+        rb.AddForce(transform.up * jumpForce, ForceMode2D.Impulse);
+    }
+
+    private void Dash(InputAction.CallbackContext context)
+    {
+        if(!isDashCD&&airDashCounter!=1)
+        {
+            isDash = true;
+            isDashCD = true;
+            
+            dashCounter = dashDuration;
+            dashCDCounter = dashCD;
+
+            rb.gravityScale = 0;
+            rb.velocity = new Vector2(transform.localScale.x * dashVelocity, 0);
+        }
+    }
+
+    private void DashDetection()
+
+    {
+        if (isDash && !physicsCheck.isGround)
+        {
+            airDashCounter = 1;
+        }
+
+        if (isDash&&dashCounter!=0)
+        {
+            dashCounter -= Time.deltaTime;
+        }
+
+        if(dashCounter<=0&&isDash)    
+        {
+            dashCounter = 0;
+            isDash = false;
+            rb.gravityScale = gravityScaleTemp;            
+        }
+
+        if(dashCDCounter!=0&&isDashCD)
+        {
+            dashCDCounter -= Time.deltaTime;
+        }
+
+        if(dashCDCounter<=0)
+        {
+            dashCDCounter = 0;
+            isDashCD = false;
+            if(physicsCheck.isGround)
+            {
+                airDashCounter = 0;
+            }
+
+        }
+    }
+}
