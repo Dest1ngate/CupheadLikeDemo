@@ -28,4 +28,9 @@ public class PlayerAnimation : MonoBehaviour
         anim.SetBool("isGround", physicsCheck.isGround);
         anim.SetBool("isDash", playerController.isDash);
     }
+
+    public void GetHurt()
+    {
+        anim.SetTrigger("getHurt");
+    }
 }

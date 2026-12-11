@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Character : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class Character : MonoBehaviour
     public float invulnerableDuration;
     public float invulnerableCounter;
     public bool isInvulnerable;
+
+    public UnityEvent<Transform> OnTakeDamage;
 
     private void Start()
     {
@@ -36,6 +39,8 @@ public class Character : MonoBehaviour
                 currentHealth -= attacker.attackDamage;
                 isInvulnerable = true;
                 invulnerableCounter = invulnerableDuration;
+
+                OnTakeDamage?.Invoke(attacker.transform);  //执行一系列受伤相关函数
             }
             else
             {
@@ -58,4 +63,6 @@ public class Character : MonoBehaviour
             isInvulnerable = false;
         }
     }
+
+    
 }

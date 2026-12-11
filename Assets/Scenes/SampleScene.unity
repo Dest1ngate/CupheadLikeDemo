@@ -676,6 +676,9 @@ MonoBehaviour:
   invulnerableDuration: 0.2
   invulnerableCounter: 0
   isInvulnerable: 0
+  OnTakeDamage:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!70 &1214157612
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1228,14 +1231,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputDirection: {x: 0, y: 0}
-  speed: 300
-  jumpForce: 50
+  speed: 260
+  jumpForce: 47
   dashVelocity: 10
+  hurtForce: 5
   isDash: 0
   isDashCD: 0
+  isHurt: 0
   dashDuration: 0.3
   dashCounter: 0
-  dashCD: 0.2
+  dashCD: 0.4
   dashCDCounter: 0
 --- !u!95 &2128780073
 Animator:
@@ -1300,11 +1305,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f761c01682d507345ae8a3186a6bd275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 4
+  maxHealth: 10
   currentHealth: 0
-  invulnerableDuration: 2
+  invulnerableDuration: 2.5
   invulnerableCounter: 0
   isInvulnerable: 0
+  OnTakeDamage:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2128780075}
+        m_TargetAssemblyTypeName: PlayerAnimation, Assembly-CSharp
+        m_MethodName: GetHurt
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2128780072}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: TakeDamage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2141678975
 GameObject:
   m_ObjectHideFlags: 0

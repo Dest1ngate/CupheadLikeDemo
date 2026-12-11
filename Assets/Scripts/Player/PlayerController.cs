@@ -14,13 +14,17 @@ public class PlayerController : MonoBehaviour
     public float speed;
     public float jumpForce;
     public float dashVelocity;
+    public float hurtForce;
 
     public bool isDash;
     public bool isDashCD;
+    public bool isHurt;
+
     public float dashDuration;
     public float dashCounter;
     public float dashCD;
     public float dashCDCounter;
+
     private int airDashCounter=0;
     private float gravityScaleTemp;
 
@@ -65,7 +69,7 @@ public class PlayerController : MonoBehaviour
             faceDir = 1;
         else if (inputDirection.x < 0)
             faceDir = -1;
-        if(!isDash)
+        if(!isDash&&!isHurt)
         {
             rb.velocity = new Vector2(faceDir * speed * Time.deltaTime, rb.velocity.y);//速度，Vector2是结构体，可以用new这种写法
         }
@@ -76,13 +80,13 @@ public class PlayerController : MonoBehaviour
 
     private void Jump(InputAction.CallbackContext context)
     {
-        if(physicsCheck.isGround&&!isDash)
+        if(physicsCheck.isGround&&!isDash&&!isHurt)
         rb.AddForce(transform.up * jumpForce, ForceMode2D.Impulse);
     }
 
     private void Dash(InputAction.CallbackContext context)
     {
-        if(!isDashCD&&airDashCounter!=1)
+        if(!isDashCD&&airDashCounter!=1&&!isHurt)
         {
             isDash = true;
             isDashCD = true;
@@ -130,5 +134,13 @@ public class PlayerController : MonoBehaviour
             }
 
         }
+    }
+
+    public void TakeDamage(Transform attacker)
+    {
+        isHurt = true;
+        rb.velocity = Vector2.zero;   //消除惯性
+        Vector2 dir = new Vector2(transform.position.x - attacker.position.x, 0).normalized;
+        rb.AddForce(dir * hurtForce, ForceMode2D.Impulse);
     }
 }
