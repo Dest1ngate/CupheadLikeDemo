@@ -13,7 +13,10 @@ public class Character : MonoBehaviour
     public float invulnerableCounter;
     public bool isInvulnerable;
 
+    public bool isDead;
+
     public UnityEvent<Transform> OnTakeDamage;
+    public UnityEvent Ondie;
 
     private void Start()
     {
@@ -47,6 +50,9 @@ public class Character : MonoBehaviour
                 currentHealth = 0;
                 isInvulnerable = true;
                 invulnerableCounter = invulnerableDuration;
+
+                isDead = true;
+                Ondie.Invoke();
             }
         }
     }

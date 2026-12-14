@@ -8,6 +8,7 @@ public class PlayerAnimation : MonoBehaviour
     private Rigidbody2D rb;
     private PhysicsCheck physicsCheck;
     private PlayerController playerController;
+    private Character character;
 
     private void Awake()
     {
@@ -15,6 +16,7 @@ public class PlayerAnimation : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         physicsCheck = GetComponent<PhysicsCheck>();
         playerController = GetComponent<PlayerController>();
+        character = GetComponent<Character>();
     }
 
     private void Update()
@@ -27,6 +29,8 @@ public class PlayerAnimation : MonoBehaviour
         anim.SetFloat("Run", Mathf.Abs(rb.velocity.x));
         anim.SetBool("isGround", physicsCheck.isGround);
         anim.SetBool("isDash", playerController.isDash);
+        anim.SetBool("isInvulnerable", character.isInvulnerable);
+        anim.SetBool("isDead", character.isDead);
     }
 
     public void GetHurt()
