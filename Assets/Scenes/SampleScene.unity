@@ -122,6 +122,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &19882107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 19882108}
+  m_Layer: 7
+  m_Name: FirePoint2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &19882108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19882107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.85, y: -0.14, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2128780069}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &129723787
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,6 +217,37 @@ Transform:
   m_Children:
   - {fileID: 129723788}
   m_Father: {fileID: 554730136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &274455878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 274455879}
+  m_Layer: 7
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &274455879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274455878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.85, y: 0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2128780069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
@@ -659,6 +721,7 @@ MonoBehaviour:
   attackDamage: 1
   damageRadius: 0
   attackRate: 0
+  isContinous: 0
 --- !u!114 &1214157611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1083,9 +1146,10 @@ GameObject:
   - component: {fileID: 2128780070}
   - component: {fileID: 2128780073}
   - component: {fileID: 2128780072}
-  - component: {fileID: 2128780075}
-  - component: {fileID: 2128780074}
   - component: {fileID: 2128780076}
+  - component: {fileID: 2128780074}
+  - component: {fileID: 2128780077}
+  - component: {fileID: 2128780075}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -1154,10 +1218,12 @@ Transform:
   m_GameObject: {fileID: 2128780067}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.443, y: 0.1, z: 0}
+  m_LocalPosition: {x: -6.443, y: 1.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 274455879}
+  - {fileID: 19882108}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!70 &2128780070
@@ -1235,6 +1301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputDirection: {x: 0, y: 0}
+  playerShoot: {fileID: 0}
   speed: 260
   jumpForce: 47
   dashVelocity: 10
@@ -1243,6 +1310,7 @@ MonoBehaviour:
   isDash: 0
   isDashCD: 0
   isHurt: 0
+  isShooting: 0
   dashDuration: 0.3
   dashCounter: 0
   dashCD: 0.4
@@ -1359,6 +1427,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2128780077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128780067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a7fbf2c7f7b7843b52e28b36fcf9e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerBullet: {fileID: 3282556368726224976, guid: 9dfe22778cc6400468514d49c79d41fd, type: 3}
+  firePoint1: {fileID: 274455879}
+  firePoint2: {fileID: 19882108}
+  ShootCounter: 0
+  ShootCD: 0.2
 --- !u!1 &2141678975
 GameObject:
   m_ObjectHideFlags: 0

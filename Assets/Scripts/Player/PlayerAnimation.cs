@@ -31,6 +31,7 @@ public class PlayerAnimation : MonoBehaviour
         anim.SetBool("isDash", playerController.isDash);
         anim.SetBool("isInvulnerable", character.isInvulnerable);
         anim.SetBool("isDead", character.isDead);
+        anim.SetBool("isShooting", playerController.isShooting);
     }
 
     public void GetHurt()

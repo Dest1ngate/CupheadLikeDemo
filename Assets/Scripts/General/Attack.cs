@@ -8,9 +8,13 @@ public class Attack : MonoBehaviour
     public float attackDamage;
     public float damageRadius;
     public float attackRate;
+    public bool isContinous;
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        other.GetComponent<Character>()?.TakeDamage(this);
+        if(isContinous)
+        {
+            other.GetComponent<Character>()?.TakeDamage(this);
+        }
     }
 }
