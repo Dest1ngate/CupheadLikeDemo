@@ -630,8 +630,11 @@ GameObject:
   - component: {fileID: 1214157614}
   - component: {fileID: 1214157613}
   - component: {fileID: 1214157612}
-  - component: {fileID: 1214157611}
+  - component: {fileID: 1214157615}
   - component: {fileID: 1214157610}
+  - component: {fileID: 1214157611}
+  - component: {fileID: 1214157616}
+  - component: {fileID: 1214157617}
   m_Layer: 8
   m_Name: Enemy_FireMarcher
   m_TagString: Untagged
@@ -700,8 +703,8 @@ Transform:
   m_GameObject: {fileID: 1214157607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.6, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -3.19, z: 0}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -721,7 +724,7 @@ MonoBehaviour:
   attackDamage: 1
   damageRadius: 0
   attackRate: 0
-  isContinous: 0
+  isContinous: 1
 --- !u!114 &1214157611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -736,7 +739,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 20
   currentHealth: 0
-  invulnerableDuration: 0.2
+  invulnerableDuration: 0.1
   invulnerableCounter: 0
   isInvulnerable: 0
   isDead: 0
@@ -853,6 +856,65 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!95 &1214157615
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214157607}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5d0f0fa4c8d0dea4b88b86546793a93b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1214157616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214157607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9c0fc1d9c8af9e4f9c21e44eedd2a86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 240
+  chaseSpeed: 0
+  currentSpeed: 0
+  isRun: 0
+--- !u!114 &1214157617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214157607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e9d63c9ab5084549b543cbbe3df4737, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isGround: 0
+  touchLeftWall: 0
+  touchRightWall: 0
+  bottomOffset: {x: -0.34, y: -0.65}
+  leftOffset: {x: -0.57, y: -0.1}
+  rightOffset: {x: 0.58, y: -0.1}
+  checkRadius: 0.1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1236777018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1350,7 +1412,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isGround: 0
+  touchLeftWall: 0
+  touchRightWall: 0
   bottomOffset: {x: 0, y: -0.7}
+  leftOffset: {x: 0, y: 0}
+  rightOffset: {x: 0, y: 0}
   checkRadius: 0.3
   groundMask:
     serializedVersion: 2
